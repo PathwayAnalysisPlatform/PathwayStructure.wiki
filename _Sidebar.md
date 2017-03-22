@@ -1,6 +1,6 @@
-**Wiki Home**
+## **Wiki Home**
 
-**Java Version**
+## **Java Version**
 
 * [Features](https://github.com/bramburger/PathwayProjectQueries/wiki/Java-Features)
 * [Set up]
