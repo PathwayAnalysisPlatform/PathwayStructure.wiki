@@ -2,7 +2,7 @@
 
 **Java Version**
 
-* [Features]
+* [Features](https://github.com/bramburger/PathwayProjectQueries/wiki/Java-Features)
 * [Set up]
 * [How to run]
 * [Configuration options]
