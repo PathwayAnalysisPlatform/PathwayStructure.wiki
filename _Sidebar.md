@@ -1,6 +1,8 @@
-## **Wiki Home**
+### [**Wiki Home**](https://github.com/bramburger/PathwayProjectQueries/wiki)
 
-## **Java Version**
+***
+
+### **Java Version**
 
 * [Features](https://github.com/bramburger/PathwayProjectQueries/wiki/Java-Features)
 * [Set up]
@@ -8,4 +10,6 @@
 * [Configuration options]
 * [Implementation]
 
-**R Version**
+***
+
+### **R Version**
