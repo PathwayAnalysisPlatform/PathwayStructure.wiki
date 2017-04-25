@@ -10,7 +10,7 @@ A file containing a list of proteins that can have the specified modification or
 
 ### Command line
 
-|        Parameter     | Type | Required | Description |
+|        Parameter names     | Type | Required | Description |
 | ------- | --- | --- |--- |
 | `-m,--mod` | Integer | Yes |  The PSIMOD id for the Post Translational Modification that will be used <br />to select the proteins that can have that modification. |
 | `-o,--output` | String | Yes | Output file path and name |
