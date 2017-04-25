@@ -10,12 +10,20 @@ A file containing a list of proteins that can have the specified modification or
 
 ### Command line
 
-|        Parameter     | Type | Description |
-| ------- | --- | --- |
-| `-m,--mod` | Integer |  The PSIMOD id for the Post Translational Modification that will be used <br />to select the proteins that can have that modification. |
-| `-o,--output` | String |  Output file path and name. |
+|        Parameter     | Type | Required | Description |
+| ------- | --- | --- |--- |
+| `-m,--mod` | Integer | Yes |  The PSIMOD id for the Post Translational Modification that will be used <br />to select the proteins that can have that modification. |
+| `-o,--output` | String | Yes | Output file path and name |
+| `-c,--confPath` | String | No|  config.txt file path and name |
+| `-h,--host` | String | No|  Url of the Neo4j database with Reactome |
+| `-u,--username` | String | No|  Username to access the database with Reactome |
+| `-p,--password` | String | No|  Password related to the username provided to access the database with Reactome |
 
 Example: 
 ~~~~
 java -cp PathwayQuery-0.3.jar no.uib.tools.MODGet -m 00000 -o ./output.txt
+~~~~
+Example 2: 
+~~~~
+java -cp PathwayQuery-0.3.jar no.uib.tools.MODGet -m 00861 -o ../../../anotherName.csv -h bolt://localhost -u someUser -p somePassword
 ~~~~
