@@ -21,7 +21,7 @@ A file containing a list of proteins that can have the specified modification or
 
 Example: 
 ~~~~
-java -cp PathwayQuery-0.3.jar no.uib.tools.MODGet -m 00000 -o ./output.txt
+java -cp PathwayQuery-0.3.jar no.uib.tools.MODGet -m 00861 -o ./output.txt
 ~~~~
 Example 2: 
 ~~~~
