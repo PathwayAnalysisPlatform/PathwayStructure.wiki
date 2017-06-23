@@ -22,8 +22,8 @@ The configuration of the program is specified in the Command line and in a confi
 | -p, --password | `password` | `neo4j` | String | The password associated to the username specified.  |
 
 #### Graph
-| Variable | Default value | Type | Description |
-| --- | --- | --- | --- |
+| Command line argument| Variable | Default value | Type | Description |
+| --- | --- | --- | --- | --- |
 | --onlyNeighborsInList | `onlyNeighborsInList` | `true` | Boolean| Output graph will only contain proteins(vertices) in the input list.  |
 | --onlyOrderedEdges | `onlyOrderedEdges` | `true` | Boolean | For the edges indicating a set or complex neighbour, output each pair of proteins only once.  |
 | --showMissingProteins | `showMissingProteins` | `true` | Boolean | If set to true, the output graph will include the proteins contained in the input file but not are not present in Reactome.  |
