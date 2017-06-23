@@ -33,14 +33,12 @@
 | `ds` | `true` | Boolean | Show edges indicating defined set neighbours.  |
 | `os` | `true` | Boolean | Show edges indicating open set neighbours.  |
 | `cs` | `true` | Boolean | Show edges indicating candidate set neighbours.  |
-| `cs` | `true` | Boolean | Show edges indicating candidate set neighbours.  |
-| `cs` | `true` | Boolean | Show edges indicating candidate set neighbours.  |
-| `cs` | `true` | Boolean | Show edges indicating candidate set neighbours.  |
-| `cs` | `true` | Boolean | Show edges indicating candidate set neighbours.  |
-| `cs` | `true` | Boolean | Show edges indicating candidate set neighbours.  |
-* io
-* ci 
-* co
-* ri
-* ro
+| `io` | `true` | Boolean | Show edges indicating two proteins participate in the same reaction, having the first one as input and the other as output. |
+| `oi` | `true` | Boolean | Show edges indicating two proteins participate in the same reaction, having the first one as output and the other as input. |
+| `ci ` | `true` | Boolean | Show edges indicating two proteins participate in the same reaction, having the first one as catalyst and the other as input.  |
+| `co` | `true` | Boolean | Show edges indicating two proteins participate in the same reaction, having the first one as catalyst and the other as output.  |
+| `oc` | `true` | Boolean | Show edges indicating two proteins participate in the same reaction, having the first one as output and the other as catalyst.  |
+| `ri` | `true` | Boolean | Show edges indicating two proteins participate in the same reaction, having the first one as regulator and the other as input.  |
+| `ro` | `true` | Boolean | Show edges indicating two proteins participate in the same reaction, having the first one as regulator and the other as output.  |
+| `or` | `true` | Boolean | Show edges indicating two proteins participate in the same reaction, having the first one as output and the other as regulator.  |
 
