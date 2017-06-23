@@ -7,8 +7,8 @@ The configuration of the program is specified in the Command line and in a confi
 | -a, --allProteome | `allProteome` |`false`| Boolean | If set to `true`, the set of vertices for the result graph will be the set of proteins in SwissProt. If set to `false`, an input list is requested.  |
 | -i, --inputListFile | `inputListFile` | ./input.txt | String | Path to the input file. |
 | -m, --maxNumVertices | `maxNumVertices` | 21000 | Integer | The graph will contain at most this number of vertices. If the input list has more proteins than this number, only the first `maxNumVertices` are used. |
-| --ignoreMisformattedRows | `ignoreMisformattedRows` | `true`| Boolean | If set to `true`, the misformatted rows of the input are ignored and continues to the other rows. If set to `false`, the execution of the program stops completely when a misformatted row appears. |
-| -v, --verboseConsole | `verboseConsole` | `true`| Boolean | If set to `true`, the console shows more messages along the process. |
+| --imr| `ignoreMisformattedRows` | `true`| Boolean | If set to `true`, the misformatted rows of the input are ignored and continues to the other rows. If set to `false`, the execution of the program stops completely when a misformatted row appears. |
+| -v| `verboseConsole` | `true`| Boolean | If set to `true`, the console shows more messages along the process. |
 | -c, --configFile | `configFile` | `./Config.txt`| String | Path to, and name of, the configuration file. This is not a variable that you can change in the configuration file itself. It looks for the file in that path, unless another path is specified using command line arguments.|
 | -o, --outputGraphFile | `outputGraphFile` | `./output.sif`| String | Output file name with path. |
 
