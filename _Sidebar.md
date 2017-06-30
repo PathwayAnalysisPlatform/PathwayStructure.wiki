@@ -9,6 +9,7 @@
 * [How to run](https://github.com/bramburger/PathwayProjectQueries/wiki/Java-How-to-run)
 * [Configuration options](https://github.com/bramburger/PathwayProjectQueries/wiki/Java-Configuration)
 * [Implementation](https://github.com/bramburger/PathwayProjectQueries/wiki/Java-Implementation)
+* [Tools](https://github.com/bramburger/PathwayProjectQueries/wiki/Tools)
 
 ***
 
