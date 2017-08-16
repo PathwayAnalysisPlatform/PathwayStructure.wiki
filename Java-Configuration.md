@@ -1,48 +1,74 @@
 The configuration of the program is specified in the Command line and in a configuration file. Command line has priority over the configuration file. If none of them are specified, default values are taken.
 
-## Configuration variables
-#### Program execution
-| Command line argument | Variable | Default value | Type | Description |
-| --- | --- | --- | --- | --- |
-| -a | `allProteome` |`false`| Boolean | If set to `true`, the set of vertices for the result graph will be the set of proteins in SwissProt. If set to `false`, an input list is requested.  |
-| -i | `inputListFile` | ./input.txt | String | Path to, and name of, the input file. |
-| -m | `maxNumVertices` | 21000 | Integer | The graph will contain at most this number of vertices. If the input list has more proteins than this number, only the first `maxNumVertices` are used. |
-| -imr | `ignoreMisformattedRows` | `false`| Boolean | If set to `true`, the misformatted rows of the input are ignored and continues to the other rows. If set to `false`, the execution of the program stops completely when a misformatted row appears. |
-| -v | `verboseConsole` | `false`| Boolean | If set to `true`, the console shows more messages along the process. |
-| -c | `configFile` | `./Config.txt`| String | Path to, and name of, the configuration file. This is not a variable that you can change in the configuration file itself. It looks for the file in that path, unless another path is specified using command line arguments.|
-| -o | `outputGraphFile` | `./output.sif`| String | Path to, and name of, the output file. |
+## Command line arguments
+
+#### Input and Output
+| Argument | Description |
+| --- | --- |
+| `-i,--input <file>` |  Input file path and name |
+| `-o,--output <file>` | Output file path and name |
+| `-c,--conf <file>` | Configuration file path and name |
 
 #### Neo4j database access
-| Variable | Default value | Type | Description |
-| --- | --- | --- | --- |
-| -h, --host | `host` | `bolt://localhost` | String| The url where Neo4j is accessible with Reactome knowledgebase loaded. |
-| -u, --username | `username` | `neo4j` | String | The username to access the database.  |
-| -p, --password | `password` | `neo4j` | String | The password associated to the username specified.  |
+| Argument | Description |
+| --- | --- |
+| `-h,--host <url>` | Url of the Neo4j database |
+| `-u,--username <user>` | Username to access Neo4j with Reactome |
+| `-p,--password <pass>` | Password to access Neo4j with Reactome |
 
-#### Graph
-| Command line argument| Variable | Default value | Type | Description |
-| --- | --- | --- | --- | --- |
-| -nil | `onlyNeighborsInList` | `false` | Boolean| Output graph will only contain proteins(vertices) in the input list.  |
-| -oe | `onlyOrderedEdges` | `false` | Boolean | For the edges indicating a set or complex neighbour, output each pair of proteins only once.  |
-| -mp | `showMissingProteins` | `false` | Boolean | If set to true, the output graph will include the proteins contained in the input file but not are not present in Reactome.  |
-| -ip | `showIsolatedProteins` | `false` | Boolean | If set to true, the output graph will include the proteins contained in the input file but do not have connections.  |
+#### Graph vertices
+| Argument | Description |
+| --- | --- |
+| `-n,--maxNumVertices <number>` | Use only the first __n__ proteins |
+| `-l,--onlyProteinsInList` | Only use as vertices the proteins in input list  |
+| `-i,--showDisconnectedProteins` | Add to graph proteins without interactions in Reactome  |
 
-#### Types of edges
-| Command line argument| Variable | Default value | Type | Description |
-| --- | --- | --- | --- | --- |
-| -cn | `cn` | `true` | Boolean | Show edges indicating complex neighbours.  |
-| -cn | `cn` | `true` | Boolean | Show edges indicating complex neighbours.  |
-| -ds | `ds` | `true` | Boolean | Show edges indicating defined set neighbours.  |
-| -os | `os` | `true` | Boolean | Show edges indicating open set neighbours.  |
-| -cs | `cs` | `true` | Boolean | Show edges indicating candidate set neighbours.  |
-| -io | `io` | `true` | Boolean | Show edges indicating two proteins participate in the same reaction, having the first one as input and the other as output. |
-| -oi | `oi` | `true` | Boolean | Show edges indicating two proteins participate in the same reaction, having the first one as output and the other as input. |
-| -ci | `ci ` | `true` | Boolean | Show edges indicating two proteins participate in the same reaction, having the first one as catalyst and the other as input.  |
-| -co | `co` | `true` | Boolean | Show edges indicating two proteins participate in the same reaction, having the first one as catalyst and the other as output.  |
-| -oc | `oc` | `true` | Boolean | Show edges indicating two proteins participate in the same reaction, having the first one as output and the other as catalyst.  |
-| -ri | `ri` | `true` | Boolean | Show edges indicating two proteins participate in the same reaction, having the first one as regulator and the other as input.  |
-| -ro | `ro` | `true` | Boolean | Show edges indicating two proteins participate in the same reaction, having the first one as regulator and the other as output.  |
-| -or | `or` | `true` | Boolean | Show edges indicating two proteins participate in the same reaction, having the first one as output and the other as regulator.  |
-* If none of the variables for edge types are specified in the command line, nor in the configuration file, then it is assumed that the output graph must contain all types of edges. If at least one of the edge type variables is specified then only the specified types will be included in the output graph.
+By default, the program will use all proteins in the list, and show also neighbours of the proteins even when they are not part of the input. This means, an input with __n__ proteins, can result in a graph with more than __n__ vertices.
 
-* The Boolean variables are flags in the command line. The value is set to true by writing the variable as argument.
+Note that not all Human proteins reviewed in [Uniprot](http://www.uniprot.org/uniprot/?query=*&fil=organism%3A%22Homo+sapiens+%28Human%29+%5B9606%5D%22+AND+reviewed%3Ayes) are annotated in Reactome. When those proteins do not appear, they will be isolated vertices in the graph, which means no arc start or end in those vertices. By default all disconnected vertices, are not shown in the graph.
+
+#### Graph arcs
+
+By default, all types of arcs are included in the result graph. If at least one of the edge type arguments is set, then only the specified types will be included in the result graph.
+
+* Reaction participants: 
+When two proteins __P1__ and __P2__ are members of the same reaction, they have unidirectional interactions represented by one arc __P1__ to __P2__, where __P1__ has the first role, and __P2__ has the second role.
+
+| Argument | 
+| --- |
+| `-io,--InputToOutput` |
+| `-ci,--CatalystToInput` | 
+| `-co,--CatalystToOutput` |
+| `-ri,--RegulatorToInput` | 
+| `-ro,--RegulatorToOutput` |
+| `-oc,--OutputToInput` |
+| `-oc,--OutputToCatalyst` |
+| `-or,--OutputToRegulator` |
+
+* Set or complex members: When two proteins __P1__ and __P2__ are members of the same complex or set, the resulting graph will contain one arc from __P1__ to __P2__ and one from __P2__ to __P1__.
+
+| Argument | 
+| --- |
+| `-cn,--ComplexNeighbour` | 
+| `-ds,--DefinedSetNeighbour` | 
+| `-os,--OpenSetNeighbour` |
+| `-cs,--CandidateSetNeighbour` | 
+| `-es,--EntitySetNeighbour` | 
+
+### Configuration file
+
+The configuration file is optional. By default, the program will try to read the file "./Config.txt" in the same directory of the executable "jar". If the file, is not there, then it continues with the execution. The path and name of the configuration file can be modified using the command line arguments.
+
+All the command line arguments listed above can be specified in the configuration file without the "-" or "--" in front of the argument names. The arguments can be in any random order, one each line, in the following format: 
+~~~~
+<arg_name>=<value>
+<arg_name2>=<value>
+//Optional Comment
+<arg_nam3>=<value>
+<arg_nam4>=<value>
+~~~~
+Alternatively, for the flag arguments which do not require a value, it suffices to write the name of the argument to set its value to __true__:
+~~~~
+<arg_name>
+<arg_name2>
+~~~~
