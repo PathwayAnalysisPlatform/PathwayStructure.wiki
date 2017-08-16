@@ -14,6 +14,7 @@ There is a version implemented in R and another in Java.
 
 ### Java implementation
 
+* [Input and Output](https://github.com/bramburger/PathwayProjectQueries/wiki/Java-Input-Output)
 * [Set up](https://github.com/bramburger/PathwayProjectQueries/wiki/Java-Set-up)
 * [How to run](https://github.com/bramburger/PathwayProjectQueries/wiki/Java-How-to-run)
 * [Configuration options](https://github.com/bramburger/PathwayProjectQueries/wiki/Java-Configuration)
