@@ -28,3 +28,25 @@ protein7
 ...
 ~~~~
 By default, the result ".sif" file will be in the same location as the ".jar" file by default. A different location can be selected using the [__-o__ command line argument](https://github.com/bramburger/PathwayProjectQueries/wiki/Java-Configuration/_edit#program-execution).
+
+Example Output:
+~~~~
+Q01718 io P01189
+P46663 io P01042 P30411
+P00736 co P0C0L4 P0C0L5
+P09871 co P0C0L5 P0C0L4
+P02747 co P0C0L5 P0C0L4
+P62158 co P06737 P11217
+P02745 co P0C0L4 P0C0L5
+P30411 io P46663 P01042
+P02746 co P0C0L4 P0C0L5
+P0C0L5 io P0C0L4
+P01189 io Q01718
+P0C0L4 io P0C0L5
+Q9Y6Z7 co P0C0L5 P0C0L4
+Q9BWP8 co P0C0L5 P0C0L4
+O00602 co P0C0L5 P0C0L4
+Q15485 co P0C0L5 P0C0L4
+O75636 co P0C0L5 P0C0L4
+P69905 io P00738 P68871
+~~~~
