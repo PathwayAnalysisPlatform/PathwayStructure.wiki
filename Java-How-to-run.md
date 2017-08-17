@@ -23,19 +23,12 @@ java -jar PathwayQuery-X.X.jar -l -io -co -ro -c
 java -jar PathwayQuery-X.X.jar -i resources/Input/customList.txt -o ./output.txt -l -io -co -ro
 ~~~~ 
 
-#### Get graph where all proteins are participants of reactions that have a publication reference before/at some year.
-
-#### Get graph where the input set of proteins are participants of reactions with a reference publication before some year.
-Example Input:
+#### Get graph where all proteins are participants of reactions with the first reference publication before/at some year. Filter the interactions to be only: [input,catalyst,regulator] to output.
+~~~~
+java -jar PathwayQuery-X.X.jar -y 1973 -io -co -ro
+~~~~
+#### Get graph where the input set of proteins are participants of reactions with the first reference publication before/at some year.
+~~~~
+java -jar PathwayQuery-X.X.jar -i <path>/customList.txt -y 1973 
 ~~~~
 
-~~~~
-Command:
-~~~~
-
-~~~~
-Example Output:
-~~~~
-
-~~~~
-#### Extract graph where the input set of proteins are participants of reactions with a reference publication from a specific year.
