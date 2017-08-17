@@ -22,6 +22,7 @@ The configuration of the program is specified in the Command line and in a confi
 | `-n,--maxNumVertices <number>` | Use only the first __n__ proteins |
 | `-l,--onlyProteinsInList` | Only use as vertices the proteins in input list  |
 | `-i,--showDisconnectedProteins` | Add to graph proteins without interactions in Reactome  |
+| `-y,--year <year>` | Only proteins participant in reactions with first publication before/at year  |
 
 By default, the program will use all proteins in the list, and show also neighbours of the proteins even when they are not part of the input. This means, an input with __n__ proteins, can result in a graph with more than __n__ vertices.
 
